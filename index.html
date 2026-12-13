@@ -61,6 +61,33 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 <div id="tabAll" style="display:none"><input id="adminSearch" placeholder="Search by Name / Staff ID / Subject" oninput="renderAll()"><div id="adminClaims"></div><button onclick="exportCSV()">Export CSV (for Excel)</button></div>
 <div id="tabFac" style="display:none"><div class="facBox"><h4>Master Faculty Directory - <span id="facCount"></span></h4><input id="facSearch" placeholder="Search by Name / Mobile / Dept / College" oninput="renderFaculty()"><div id="facultyTable" style="overflow-x:auto"></div><h4>Add New Faculty - 529th onwards</h4><div style="display:flex;gap:8px"><select id="fCat"><option>Internal</option><option>External</option></select><select id="fDesig"><option>AP</option><option>ASP</option><option>P</option><option>HOD</option><option>Professor</option><option>Associate Professor</option><option>Assistant Professor</option></select></div><div style="display:flex;gap:8px"><select id="fPrefix" style="width:110px"><option>Dr.</option><option>Mr.</option><option>Mrs.</option><option>Miss.</option><option>Ms.</option><option>Prof.</option></select><input id="fName" placeholder="Name - e.g. KUMAR S"></div><input id="fMob" placeholder="Mobile No - 10 digit"><input id="fDept" placeholder="Dept - e.g. CSE"><input id="fCode" placeholder="College Code - e.g. 6108, 6118"><input id="fCollege" placeholder="College" value="Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR"><input id="fAc" placeholder="Account No"><input id="fIfsc" placeholder="IFSC"><input id="fBank" placeholder="Bank - e.g. Tamilnad Mercantile Bank"><input id="fBranch" placeholder="Branch - e.g. CHAPPADI"><button onclick="addFaculty()" style="width:100%;background:#16a34a">+ Add Faculty</button><p id="facMsg" style="font-size:12px;color:#16a34a;text-align:center"></p><button onclick="exportFacultyCSV()">Export Faculty CSV</button> <button onclick="copyFacultyJS()" style="background:#666">Copy faculty.js Lines (for GitHub)</button><textarea id="facJS" placeholder="Copy panni faculty.js la paste pannunga" style="height:80px"></textarea></div></div>
 </div>
+<h3>📥 Download Excel Reports - 24 Files</h3>
+<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+<a href="Consolidated_Internal.xlsx"><button>Consolidated - INTERNAL</button></a>
+<a href="Consolidated_External.xlsx"><button>Consolidated - EXTERNAL</button></a>
+<a href="Form_Entry.xlsx"><button>Form Entry</button></a>
+<a href="Master_Faculty_Directory.xlsx"><button>Master Faculty</button></a>
+<a href="Master_Rates.xlsx"><button>Master Rates</button></a>
+<a href="Chief_Superintendent.xlsx"><button>Chief Supdt</button></a>
+<a href="Internal_Hall_Supdt.xlsx"><button>Internal Hall Supdt</button></a>
+<a href="External_Hall_Supdt.xlsx"><button>External Hall Supdt</button></a>
+<a href="Reserve_Hall_Supdt.xlsx"><button>Reserve Hall Supdt</button></a>
+<a href="Squad_Duty.xlsx"><button>Squad Duty</button></a>
+<a href="QP_Setting_Internal.xlsx"><button>QP Setting - Int</button></a>
+<a href="QP_Setting_External.xlsx"><button>QP Setting - Ext</button></a>
+<a href="QP_Scrutiny_Internal.xlsx"><button>QP Scrutiny - Int</button></a>
+<a href="QP_Scrutiny_External.xlsx"><button>QP Scrutiny - Ext</button></a>
+<a href="Tabulator.xlsx"><button>Tabulator</button></a>
+<a href="Data_Entry.xlsx"><button>Data Entry</button></a>
+<a href="Practical_Internal.xlsx"><button>Practical - Int</button></a>
+<a href="Practical_Skilled.xlsx"><button>Practical Skilled</button></a>
+<a href="Practical_External.xlsx"><button>Practical - Ext</button></a>
+<a href="Valuation_Chief_Examiner.xlsx"><button>Valuation Chief</button></a>
+<a href="Valuation_Internal.xlsx"><button>Valuation - Int</button></a>
+<a href="Valuation_External.xlsx"><button>Valuation - Ext</button></a>
+<a href="Project_Internal.xlsx"><button>Project - Int</button></a>
+<a href="Project_External.xlsx"><button>Project - Ext</button></a>
+</div>
 <h3>Search Status by Mobile No</h3>
 <div style="display:flex;gap:8px"><input id="searchReg" placeholder="Mobile No"><button onclick="searchStatus()">Search</button></div>
 <div id="searchResult"></div>
