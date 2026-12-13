@@ -1,4 +1,8 @@
 const DIRECTORY={
+    '9080550870':{name:'Dr. ANIFA MOHAMED ALI', dept:'S/H (Maths)', college:'Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR', account:'49110005082460', ifsc:'TMBL0000439', bank:'Tamilnad Mercantile Bank', branch:'CHAPPADI'},
+'7708541355':{name:'Dr. ARUN KUMAR K', dept:'S/H (Physics)', college:'Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR', account:'491100190050695', ifsc:'TMBL0000439', bank:'Tamilnad Mercantile Bank', branch:'CHAPPADI'},
+'9940883493':{name:'Dr. BALAKRISHNAN D', dept:'S/H (Chemistry)', college:'Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR', account:'807610110017516', ifsc:'BKID0008076', bank:'Bank of India', branch:'ARYALUR'},
+'9894522351':{name:'Dr. BALAMURUGAN C R', dept:'EEE', college:'Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR', account:'435100190850468', ifsc:'TMBL0000439', bank:'Tamilnad Mercantile Bank', branch:'CHAPPADI'},
     '9493877806':{name:'Dr. CHANDRASEKARAN J',dept:'S/H (Tamil)',college:'Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR',ac:'439100190650700',ifsc:'TMBL0000439',bank:'Tamilnad Mercantile Bank - CHAPPADI'},
 '9944195220':{name:'Dr. ELAVARASI R',dept:'ECE',college:'Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR',ac:'439100050600082',ifsc:'TMBL0000439',bank:'Tamilnad Mercantile Bank - CHAPPADI'},
 '9942778202':{name:'Dr. GNANA SARAVANAN A',dept:'EEE',college:'Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR',ac:'439100190650724',ifsc:'TMBL0000439',bank:'Tamilnad Mercantile Bank - CHAPPADI'},
