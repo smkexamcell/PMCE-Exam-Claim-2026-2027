@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PMCE - COE Exam ERP - Full Code</title>
+<title>PMCE - COE Exam ERP - College-Wise Full</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 *{box-sizing:border-box}body{font-family:Arial;background:#eef2f7;margin:0;padding:0}
@@ -29,7 +29,7 @@ label{font-size:12px;font-weight:bold;color:#0b3d91}
 .editBox{border:2px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:10px;margin:10px 0}
 </style></head>
 <body>
-<div class="top"><h1>COE EXAM ERP - PMC Tech (6108) - FULL CODE</h1><p>Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR - OFFICE OF THE CONTROLLER OF EXAMINATIONS</p><p>Master Faculty: <span id="topFac">514</span> | LIVE Claims: <span id="topForm">0</span> | Colleges: <span id="topCol">0</span> | Rates: <span id="topRates">19</span></p></div>
+<div class="top"><h1>COE EXAM ERP - PMC Tech (6108) - COLLEGE-WISE FULL</h1><p>Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR - OFFICE OF THE CONTROLLER OF EXAMINATIONS</p><p>Master Faculty: <span id="topFac">514</span> | LIVE Claims: <span id="topForm">0</span> | Colleges: <span id="topCol">0</span> | Rates: <span id="topRates">19</span></p></div>
 <div class="toolbar">
 <button>🔐 Admin Login Only</button>
 <button class="green" onclick="exportCurrentDuty()">⬇ Export This Duty - Separate File</button>
@@ -41,7 +41,7 @@ label{font-size:12px;font-weight:bold;color:#0b3d91}
 <div id="loginBox"><div class="loginBox2"><h3>🔐 Admin Login</h3><p class="sub">Username + Password mattum podu</p><input id="adminUser" placeholder="Username - e.g. admin"><input id="adminPass" type="password" placeholder="Password - e.g. admin123"><button onclick="login()" style="width:100%">Login</button><p class="sub">Default: Username = <b>admin</b> | Password = <b>admin123</b></p><p id="loginMsg" style="font-size:12px;color:#dc2626;text-align:center"></p></div></div>
 <div id="mainBox" style="display:none">
 <p><b id="welcome"></b> <button onclick="logout()" style="float:right;background:#666">Logout</button></p>
-<div class="live">🟢 ADMIN LOGGED IN - Full Code - Separate Export + Date Session + Edit Faculty + Master Rates + College-Wise!</div>
+<div class="live">🟢 ADMIN LOGGED IN - College-Wise: Name + Staff Count + Units Count for All Category!</div>
 <div id="formBox"><h3>Claim Entry - Faculty Details</h3>
 <input id="reg" placeholder="Faculty Mobile No - 10 digit" oninput="autoFill()">
 <div style="display:flex;gap:8px"><select id="prefix" style="width:110px"><option>Dr.</option><option>Mr.</option><option>Mrs.</option><option>Miss.</option><option>Ms.</option><option>Prof.</option></select><input id="name" placeholder="Faculty Name" oninput="autoFillByName()"></div>
@@ -84,7 +84,7 @@ label{font-size:12px;font-weight:bold;color:#0b3d91}
 <textarea id="ratesJS" placeholder="Copy panni index.html la paste pannunga" style="height:80px"></textarea>
 </div></div>
 <div id="tabCollege" style="display:none"><div class="colBox">
-<h4>🏫 College-Wise Summary - College Name & Staff Count + Units Count for All Category</h4>
+<h4>🏫 College-Wise Summary - College Name & Staff Count + Units Count for All Category</h4><p class="sub">Ovoru College-kum: Staff Count + Ovoru Category-kum Units Count + Total Amount</p>
 <input id="colSearch" placeholder="Search College Name / Code" oninput="renderCollegeWise()"><div style="text-align:center;margin:8px 0"><button onclick="exportCollegeWise()" style="background:#7c3aed">⬇ Export College-Wise Excel</button> <button onclick="exportCollegeWiseCSV()" style="background:#16a34a">⬇ Export College-Wise CSV</button></div>
 <div id="collegeStats"></div>
 <h4>PART A: College-Wise - Name & Staff Count + Total Claims / Units / Amount</h4><div id="collegeTable" style="overflow-x:auto"></div>
@@ -96,7 +96,7 @@ label{font-size:12px;font-weight:bold;color:#0b3d91}
 <div style="display:flex;gap:8px"><input id="searchReg" placeholder="Mobile No"><button onclick="searchStatus()">Search</button></div>
 <div id="searchResult"></div>
 </div></div>
-<div class="status" id="statusBar">🟢 ADMIN ONLY - FULL CODE | Master Faculty: 514 | Session: Nov/Dec 2026</div>
+<div class="status" id="statusBar">🟢 ADMIN ONLY - COLLEGE-WISE | Master Faculty: 514 | Session: Nov/Dec 2026</div>
 <script src="faculty.js"></script>
 <script>
 const ADMIN_USER="admin";const ADMIN_PASS="admin123";
