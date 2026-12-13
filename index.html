@@ -60,17 +60,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 <div style="display:flex;gap:8px"><input id="searchReg" placeholder="Mobile No"><button onclick="searchStatus()">Search</button></div>
 <div id="searchResult"></div>
 </div></div>
+<script src="faculty.js"></script>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbzKHlwmhhhH4GMWVtVIUEkyqujU0f9sJUvVkkrjYqz-TdJvZIRYJFRupbPJzpQBdFZW1Q/exec";
-// --- MASTER DIRECTORY - 514 entries la irundhu sample. Indha format la add pannu: "mobile":{name,dept,college,ac,ifsc,bank} ---
-const DIRECTORY={
-"7810028356":{name:"Mrs. BRINDA S",dept:"AIML",college:"PMCE, HOSUR",ac:"3123846570",ifsc:"SBIN0000252",bank:"State Bank of India - VANIYAMBADI"},
-"8072816053":{name:"Mrs. HEMAMALINI B",dept:"MCA",college:"PMCE, HOSUR",ac:"086901000033475",ifsc:"IOBA0000869",bank:"Indian Overseas Bank - KUMUDEPALLI"},
-"9600752702":{name:"Mr. SAKTHIVEL S",dept:"CIVIL",college:"PMCE, HOSUR",ac:"439100050600171",ifsc:"TMBL0000439",bank:"Tamilnad Mercantile Bank - CHAPPADI"},
-"9597549968":{name:"Mr. MUTHUKRISHNAN S",dept:"CHEMISTRY",college:"PMCE, HOSUR",ac:"439100190650207",ifsc:"TMBL0000439",bank:"Tamilnad Mercantile Bank - CHAPPADI"},
-"9943745046":{name:"Mr. SUBASH A",dept:"CHEMISTRY",college:"PMCE, HOSUR",ac:"",ifsc:"",bank:""},
-"9698131414":{name:"Mr. GOPINATH K",dept:"EEE",college:"PSV COLLEGE, KRISHNAGIRI",ac:"19930100029815",ifsc:"FDRL0001993",bank:"Federal Bank - KRISHNAGIRI"}
-};
 const RATES={"Chief Superintendent":500,"Internal Hall Superintendent":150,"External Hall Superintendent":200,"Reserve Hall Superintendent":150,"Squad Duty":150,"Question Paper Setting - Internal":2000,"Question Paper Setting - External":2000,"Question Paper Scrutiny - Internal":250,"Question Paper Scrutiny - External":250,"Tabulator":400,"Data Entry":400,"Practical External Examiner":15,"Practical Internal Examiner":15,"Practical Skilled Examiner":6,"Valuation Chief Examiner":1500,"Valuation External Examiner":25,"Valuation Internal Examiner":25,"Project Internal":0,"Project External":0};
 const EXT_TYPES=["External Hall Superintendent","Question Paper Setting - External","Question Paper Scrutiny - External","Practical External Examiner","Valuation External Examiner","Project External"];
 let mode='student',user=null;
