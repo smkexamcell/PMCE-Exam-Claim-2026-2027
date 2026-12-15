@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PMCE - COE Exam ERP - Excel + PDF Portrait Landscape</title>
+<title>PMCE - COE Exam ERP - Trial Delete + PDF Fix - Rs48600</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
@@ -26,6 +26,7 @@ table th{background:#0b3d91;color:#fff}
 .importBox{border:2px dashed #7c3aed;background:#f5f3ff;border-radius:10px;padding:12px;margin:10px 0;text-align:center}
 .bulkBox{background:#dcfce7;padding:12px;border-radius:10px;border:1px solid #16a34a;text-align:center;margin:10px 0}
 .dupBox{background:#fef2f2;padding:12px;border-radius:10px;border:1px solid #dc2626;text-align:center;margin:10px 0}
+.trialBox{background:#fff7ed;padding:12px;border-radius:10px;border:2px solid #ea580c;text-align:center;margin:10px 0}
 .pdfBox{background:#fff7ed;padding:12px;border-radius:10px;border:2px solid #ea580c;text-align:center;margin:10px 0}
 .status{position:fixed;bottom:0;left:0;right:0;background:#0b3d91;color:#fff;padding:8px 12px;font-size:12px;text-align:center}
 .live{background:#dcfce7;border:1px solid #16a34a;padding:8px;border-radius:8px;text-align:center;font-weight:bold;color:#166534;margin:8px 0}
@@ -37,12 +38,13 @@ label{font-size:12px;font-weight:bold;color:#0b3d91}
 @media(max-width:768px){.card{max-width:100%;width:100%;margin:0;border-radius:0;padding:10px}.top h1{font-size:16px}}
 </style></head>
 <body>
-<div class="top"><h1>COE EXAM ERP - PMC Tech (6108) - EXCEL + PDF PORTRAIT / LANDSCAPE</h1><p>Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR - OFFICE OF THE CONTROLLER OF EXAMINATIONS</p><p>Master Faculty: <span id="topFac">514</span> | LIVE Claims: <span id="topForm">0</span> | Colleges: <span id="topCol">0</span> | Rates: <span id="topRates">19</span> | Exams: <span id="topExams">2</span></p></div>
+<div class="top"><h1>COE EXAM ERP - PMC Tech (6108) - TRIAL DELETE + EXCEL + PDF</h1><p>Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR - OFFICE OF THE CONTROLLER OF EXAMINATIONS</p><p>Master Faculty: <span id="topFac">514</span> | LIVE Claims: <span id="topForm">0</span> | Colleges: <span id="topCol">0</span> | Rates: <span id="topRates">19</span> | Exams: <span id="topExams">2</span></p></div>
 <div class="toolbar">
 <button>🔐 Admin Login Only</button>
 <button class="purple" onclick="document.getElementById('excelFile').click()">📥 Import Excel - form_entry.xlsx</button>
 <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="importExcelFile(event)">
 <button class="red" onclick="removeDuplicates()">🧹 Remove Duplicates</button>
+<button onclick="deleteTrialClaims()" style="background:#ea580c">🗑 Delete Trial 2 Claims</button>
 <button class="green" onclick="exportConsolidated('Internal')">⬇ Excel INTERNAL</button>
 <button class="pdf" onclick="exportConsolidatedPDF('Internal')">📄 PDF INTERNAL</button>
 <button class="green" onclick="exportConsolidated('External')">⬇ Excel EXTERNAL</button>
@@ -54,20 +56,19 @@ label{font-size:12px;font-weight:bold;color:#0b3d91}
 <div id="loginBox"><div class="loginBox2"><h3>🔐 Admin Login</h3><p class="sub">Username + Password mattum podu</p><input id="adminUser" placeholder="Username - e.g. admin"><input id="adminPass" type="password" placeholder="Password - e.g. admin123"><button onclick="login()" style="width:100%">Login</button><p class="sub">Default: Username = <b>admin</b> | Password = <b>admin123</b></p><p id="loginMsg" style="font-size:12px;color:#dc2626;text-align:center"></p><p id="sheetStatus" style="font-size:12px;color:#0b3d91;text-align:center">Google Sheet la irundhu Load aaguthu...</p></div></div>
 <div id="mainBox" style="display:none">
 <p><b id="welcome"></b> <button onclick="logout()" style="float:right;background:#666">Logout</button></p>
-<div class="live">🟢 ADMIN LOGGED IN - Excel + PDF Ready! Portrait / Landscape Select Panni Download Pannalam!</div>
-<div class="pdfBox"><h3 style="margin:2px">📄 PDF Download - Portrait / Landscape Select Pannunga!</h3><p class="sub" style="margin:2px">Edha Button Click pannalum - <b>Portrait (P) / Landscape (L)</b> nu kekum - Type panni OK kudutha - Andha Format la PDF Download Aagum!</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+<div class="live">🟢 ADMIN LOGGED IN - Trial Delete + Excel + PDF Ready! Internal Hall Rs.48,600 Correct-a Varum!</div>
+<div class="trialBox"><h3 style="margin:2px">🗑 Trial Claims Delete - MUTHUKRISHNAN S + LAMOBODHARAN - 13.12.2026</h3><p class="sub" style="margin:2px">Trial la Try panna 2 Claims - 2 x Rs.150 = Rs.300 Extra! Permanent Delete Pannidum - Sheet Reload pannalum Thirumba Varaadhu!</p><button onclick="deleteTrialClaims()" style="background:#ea580c;font-size:15px;padding:14px 22px">🗑 Delete Trial 2 Claims - MUTHUKRISHNAN + LAMOBODHARAN - Permanent!</button><p id="trialMsg" style="font-size:13px;color:#ea580c;font-weight:bold"></p><p class="sub">Google Sheet la-yum Andha 2 Row-a Delete Pannunga - Illana Reload la Thirumba Varum!</p></div>
+<div class="pdfBox"><h3 style="margin:2px">📄 PDF Download - Portrait / Landscape Select Pannunga!</h3><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
 <label style="display:flex;align-items:center;gap:4px"><input type="radio" name="pdfOrient" value="portrait" style="width:auto"> 📄 Portrait - Neelam</label>
 <label style="display:flex;align-items:center;gap:4px"><input type="radio" name="pdfOrient" value="landscape" checked style="width:auto"> ↔️ Landscape - Agalam</label>
 <label style="display:flex;align-items:center;gap:4px"><input type="radio" name="pdfOrient" value="ask" style="width:auto"> ❓ Eppovum Kelu</label>
-</div>
-<p class="sub">Default: <b>Landscape</b> - Payout Matrix Agalama irukum! Portrait venum na Portrait-a Select pannunga!</p>
+</div><p class="sub">Default: <b>Landscape</b> - Payout Matrix Agalama irukum!</p>
 <button onclick="exportConsolidatedPDF('Internal')" style="background:#dc2626">📄 PDF Consolidated INTERNAL</button> <button onclick="exportConsolidatedPDF('External')" style="background:#dc2626">📄 PDF Consolidated EXTERNAL</button> <button onclick="exportCollegeWisePDF()" style="background:#7c3aed">📄 PDF College-Wise</button> <button onclick="exportAllClaimsPDF()" style="background:#0b3d91">📄 PDF All Claims</button>
 </div>
-<div class="importBox"><h3 style="margin:2px">📥 Import Excel - form_entry.xlsx - ROW 5 HEADER</h3><p class="sub" style="margin:2px">Row 1-4 Title Rows Skip Aagum! | Row 5 Headers! | 568 Entries Add Aagum! | Session Normalise Pannidum - Duplicate Varaadhu!</p><button onclick="document.getElementById('excelFile').click()" style="background:#7c3aed;font-size:14px;padding:12px 20px">📥 Select form_entry.xlsx File</button><p id="importMsg" style="font-size:13px;color:#16a34a;font-weight:bold"></p><p class="sub">Headers: S.No | Date | Session | Duty_Type | Name | Subject_or_Board | Units_Count | TA_DA | Category | Designation | Dept | College_Code | College | Mobile_no | Ac_no | IFSC_code | Bank | Rate | Total_Amount</p><button onclick="clearAllClaims()" style="background:#dc2626;font-size:12px">🗑 Clear All Imported Claims</button></div>
-<div class="dupBox"><h3 style="margin:2px">🧹 Duplicate Fix - Internal Hall Rs.48,900 -&gt; Rs.48,600</h3><button onclick="removeDuplicates()" style="background:#dc2626;font-size:15px;padding:14px 22px">🧹 Remove Duplicate Claims - Rs.300 Fix!</button><p id="dupMsg" style="font-size:13px;color:#dc2626;font-weight:bold"></p></div>
+<div class="importBox"><h3 style="margin:2px">📥 Import Excel - form_entry.xlsx - ROW 5 HEADER</h3><p class="sub" style="margin:2px">Row 1-4 Title Rows Skip Aagum! | Row 5 Headers! | Trial Claims Auto Skip Aagum!</p><button onclick="document.getElementById('excelFile').click()" style="background:#7c3aed;font-size:14px;padding:12px 20px">📥 Select form_entry.xlsx File</button><p id="importMsg" style="font-size:13px;color:#16a34a;font-weight:bold"></p><button onclick="clearAllClaims()" style="background:#dc2626;font-size:12px">🗑 Clear All Imported Claims</button></div>
+<div class="dupBox"><h3 style="margin:2px">🧹 Duplicate Fix - Name + Date + Duty Mattum Paakum!</h3><button onclick="removeDuplicates()" style="background:#dc2626;font-size:15px;padding:14px 22px">🧹 Remove Duplicate Claims</button><p id="dupMsg" style="font-size:13px;color:#dc2626;font-weight:bold"></p></div>
 <div class="bulkBox"><h3 style="margin:2px">✅ Bulk Approve - Oru Click la Ellam!</h3><p class="sub" style="margin:2px">Pending: <b id="pendingCountTop">0</b> Claims | Approved: <b id="approvedCountTop">0</b> Claims | Total: <b id="totalCountTop">0</b></p><button onclick="approveAllPending()" style="background:#16a34a;font-size:15px;padding:14px 22px">✅ Approve ALL Pending - Oru Click la!</button> <button onclick="approveFiltered()" style="background:#0b3d91">✅ Approve This Duty Only</button> <button onclick="rejectAllPending()" style="background:#dc2626">❌ Reject ALL Pending</button><p id="bulkMsg" style="font-size:13px;color:#16a34a;font-weight:bold"></p></div>
-<div class="perm">☁️ PERMANENT - Local Save dhaan Master! <button onclick="loadFromSheet()" style="padding:4px 8px;font-size:12px;background:#fff;color:#0b3d91">🔄 Sheet la irundhu Reload</button> <span id="lastSync"></span></div>
+<div class="perm">☁️ PERMANENT - Deleted Trial Claims Sheet Reload la Thirumba Varaadhu! <button onclick="loadFromSheet()" style="padding:4px 8px;font-size:12px;background:#fff;color:#0b3d91">🔄 Sheet la irundhu Reload</button> <span id="lastSync"></span></div>
 <div id="formBox"><h3>Claim Entry - Faculty Details</h3>
 <input id="reg" placeholder="Faculty Mobile No - 10 digit" oninput="autoFill()">
 <div style="display:flex;gap:8px"><select id="prefix" style="width:110px"><option>Dr.</option><option>Mr.</option><option>Mrs.</option><option>Miss.</option><option>Ms.</option><option>Prof.</option></select><input id="name" placeholder="Faculty Name" oninput="autoFillByName()"></div>
@@ -99,7 +100,7 @@ label{font-size:12px;font-weight:bold;color:#0b3d91}
 <div id="tabExt" style="display:none"><div class="extBox"><h4>PART A: EXTERNAL - LIVE Category-wise Abstract</h4><div id="abstractExt"></div><h4>PART B: EXTERNAL - LIVE Faculty-wise NEFT Payout Matrix</h4><div style="text-align:center;margin:8px 0"><button onclick="exportConsolidated('External')" style="background:#16a34a">⬇ Excel Consolidated EXTERNAL</button> <button onclick="exportConsolidatedPDF('External')" style="background:#dc2626">📄 PDF Consolidated EXTERNAL</button></div><div id="payoutExt"></div></div></div>
 <div id="tabAll" style="display:none">
 <div class="bulkBox"><h3 style="margin:2px">✅ Bulk Approve - Oru Click la Ellam!</h3><p class="sub">Pending: <b id="pendingCount">0</b> | Approved: <b id="approvedCount">0</b></p><button onclick="approveAllPending()" style="background:#16a34a;font-size:15px;padding:14px 22px">✅ Approve ALL Pending - Oru Click la!</button> <button onclick="approveFiltered()" style="background:#0b3d91">✅ Approve This Duty Only</button> <button onclick="rejectAllPending()" style="background:#dc2626">❌ Reject ALL Pending</button><p id="bulkMsg2" style="font-size:13px;color:#16a34a;font-weight:bold"></p></div>
-<div class="dupBox"><button onclick="removeDuplicates()" style="background:#dc2626">🧹 Remove Duplicate Claims</button><p id="dupMsg2" style="font-size:12px;color:#dc2626"></p></div>
+<div class="dupBox"><button onclick="removeDuplicates()" style="background:#dc2626">🧹 Remove Duplicate Claims</button> <button onclick="deleteTrialClaims()" style="background:#ea580c">🗑 Delete Trial 2 Claims</button><p id="dupMsg2" style="font-size:12px;color:#dc2626"></p></div>
 <div style="text-align:center;margin:8px 0"><button onclick="exportAllClaimsExcel()" style="background:#16a34a">⬇ Excel All Claims</button> <button onclick="exportAllClaimsPDF()" style="background:#dc2626">📄 PDF All Claims</button></div>
 <input id="adminSearch" placeholder="Search by Name / Mobile / Subject / Date / Exam" oninput="renderAll()"><div id="adminClaims"></div></div>
 <div id="tabFac" style="display:none"><div class="facBox"><h4>Master Faculty Directory - <span id="facCount"></span></h4><input id="facSearch" placeholder="Search by Name / Mobile / Dept / College" oninput="renderFaculty()"><div id="facultyTable" style="overflow-x:auto"></div>
@@ -134,7 +135,7 @@ label{font-size:12px;font-weight:bold;color:#0b3d91}
 <div style="display:flex;gap:8px"><input id="searchReg" placeholder="Mobile No"><button onclick="searchStatus()">Search</button></div>
 <div id="searchResult"></div>
 </div></div>
-<div class="status" id="statusBar">🟢 PERMANENT - Excel + PDF Portrait/Landscape | Master Faculty: 514 | Session: Nov/Dec 2026</div>
+<div class="status" id="statusBar">🟢 PERMANENT - Trial Delete + Excel + PDF Portrait/Landscape | Master Faculty: 514 | Session: Nov/Dec 2026</div>
 <script src="faculty.js"></script>
 <script>
 const ADMIN_USER="admin";const ADMIN_PASS="admin123";
@@ -181,7 +182,20 @@ let ALL_DUTIES=[];function refreshDuties(){ALL_DUTIES=Object.keys(getRates());}
 let user=null,curFilter='',editMob='',editRateName='';
 let claims=JSON.parse(localStorage.getItem('pmce_claims')||'[]');
 let customFaculty=JSON.parse(localStorage.getItem('pmce_faculty')||'{}');
-function save(){localStorage.setItem('pmce_claims',JSON.stringify(claims))}
+// BLOCKED TRIAL IDS - Reload la Thirumba Varaadhu!
+let blockedIds=JSON.parse(localStorage.getItem('pmce_blocked_ids')||'[]');
+let blockedKeys=JSON.parse(localStorage.getItem('pmce_blocked_keys')||'[]');
+function isBlocked(c){
+  if(blockedIds.includes(String(c.id))) return true;
+  let nm=(c.name||'').replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase();
+  let dt=(c.date||'').replace(/-/g,'.').trim();
+  let key=nm+'|'+dt+'|'+(c.type||'').toLowerCase();
+  if(blockedKeys.includes(key)) return true;
+  // Trial 2 Per - Eppovum Block!
+  if((nm.includes('MUTHUKRISHNAN')||nm.includes('LAMOBODHARAN')) && dt==='13.12.2026' && (c.type||'').includes('Internal Hall')) return true;
+  return false;
+}
+function save(){localStorage.setItem('pmce_claims',JSON.stringify(claims));localStorage.setItem('pmce_blocked_ids',JSON.stringify(blockedIds));localStorage.setItem('pmce_blocked_keys',JSON.stringify(blockedKeys));}
 function getAllFaculty(){let out={};if(typeof DIRECTORY!=='undefined')out={...DIRECTORY};out={...out,...customFaculty};Object.keys(out).forEach(k=>{if(out[k]&&out[k].deleted)delete out[k]});return out;}
 function todayStr(){let d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function fmtDate(s){if(!s)return '';if(s instanceof Date)return ('0'+s.getDate()).slice(-2)+'.'+('0'+(s.getMonth()+1)).slice(-2)+'.'+s.getFullYear();let str=String(s).trim();if(str.includes('.')&&str.split('.').length===3){let p=str.split('.');if(p[0].length<=2&&p[2].length===4)return str;}if(str.includes('/')){let p=str.split('/');if(p.length===3)return p[0]+'.'+p[1]+'.'+p[2];}let p=str.split('-');if(p.length===3&&p[0].length===4)return p[2]+'.'+p[1]+'.'+p[0];if(p.length===3)return p[0]+'.'+p[1]+'.'+p[2];return str;}
@@ -190,7 +204,7 @@ function toStr(v){if(v===null||v===undefined||v==='')return '';let s=String(v).t
 function normSession(s){let x=String(s||'').trim();if(x==='FN'||x==='FN - Forenoon')return 'FN - Forenoon';if(x==='AN'||x==='AN - Afternoon')return 'AN - Afternoon';if(x==='FN & AN'||x==='FN&AN'||x==='Full Day'||x==='FN & AN - Full Day')return 'Full Day';return x||'FN - Forenoon';}
 document.getElementById('claimDate').value=todayStr();
 refreshExams();
-// ===== PDF HELPER - ORIENTATION =====
+// ===== PDF HELPER =====
 function getOrientation(){
   let sel=document.querySelector('input[name="pdfOrient"]:checked');
   let v=sel?sel.value:'landscape';
@@ -203,10 +217,7 @@ function getOrientation(){
   }
   return v;
 }
-function newPDF(orientation){
-  const {jsPDF}=window.jspdf;
-  return new jsPDF({orientation:orientation,unit:'mm',format:'a4'});
-}
+function newPDF(orientation){const {jsPDF}=window.jspdf;return new jsPDF({orientation:orientation,unit:'mm',format:'a4'});}
 function pdfHeader(doc,title,orientation){
   doc.setFontSize(13);doc.setFont('helvetica','bold');
   doc.text('Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR',orientation==='portrait'?105:148,10,{align:'center'});
@@ -222,7 +233,36 @@ function pdfFooter(doc,orientation){
   let pages=doc.internal.getNumberOfPages();
   for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(8);doc.text('PMCE - COE Exam ERP | Page '+i+' / '+pages+' | Signature: ___________________',orientation==='portrait'?105:148,orientation==='portrait'?287:202,{align:'center'});}
 }
-// ===== IMPORT EXCEL - ROW 5 HEADER =====
+// ===== DELETE TRIAL 2 CLAIMS - PERMANENT =====
+function deleteTrialClaims(){
+  let found=claims.filter(c=>{
+    let nm=(c.name||'').toUpperCase();
+    return (nm.includes('MUTHUKRISHNAN')||nm.includes('LAMOBODHARAN')) && c.date==='13.12.2026' && c.type==='Internal Hall Superintendent';
+  });
+  if(!found.length){
+    document.getElementById('trialMsg').innerText='✅ Trial Claims Already Deleted! Internal Hall Check pannu - Rs.48,600 varanum!';
+    alert('✅ Trial Claims Already Deleted!\n\nIppo Internal Hall: 324 Units - Rs.48,600 varanum!\n\nGoogle Sheet la-yum Andha 2 Row-a Delete pannunga!');
+    return;
+  }
+  let amt=found.reduce((s,c)=>s+c.amount,0);
+  if(!confirm(found.length+' Trial Claims iruku!\n\n'+found.map(c=>c.name+' - '+c.date+' - '+c.type+' - Rs.'+c.amount).join('\n')+'\n\nTotal: Rs.'+amt+'\n\nPermanent Delete pannalama? Sheet Reload la Thirumba Varaadhu!')) return;
+  found.forEach(c=>{
+    blockedIds.push(String(c.id));
+    let nm=(c.name||'').replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase();
+    let dt=(c.date||'').replace(/-/g,'.').trim();
+    blockedKeys.push(nm+'|'+dt+'|'+(c.type||'').toLowerCase());
+    try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:"deleteClaim",id:c.id})});}catch(e){}
+  });
+  claims=claims.filter(c=>{
+    let nm=(c.name||'').toUpperCase();
+    return !((nm.includes('MUTHUKRISHNAN')||nm.includes('LAMOBODHARAN')) && c.date==='13.12.2026' && c.type==='Internal Hall Superintendent');
+  });
+  save();renderAll();
+  let msg='✅ '+found.length+' Trial Claims Permanent Delete Aayiduchu! Saved: Rs.'+amt+' - Ippo Internal Hall: 324 - Rs.48,600!';
+  document.getElementById('trialMsg').innerText=msg;
+  alert('✅ SUCCESS!\n\n'+found.length+' Trial Claims Permanent Delete Aayiduchu!\nSaved: Rs.'+amt+'\nTotal Claims Now: '+claims.length+'\n\nIppo Consolidated INTERNAL la:\nInternal Hall: 324 Units - Rs.48,600 ✅\n\nGoogle Sheet la-yum Andha 2 Row-a Delete Pannunga!');
+}
+// ===== IMPORT EXCEL =====
 function importExcelFile(e){
   let f=e.target.files[0];if(!f)return;
   let reader=new FileReader();
@@ -237,17 +277,17 @@ function importExcelFile(e){
       if(headerIdx===-1){alert('Header kedaikkala!');return;}
       let headers=allRows[headerIdx].map(h=>String(h||'').trim());
       function G(r,...names){for(let n of names){if(r[n]!==undefined&&r[n]!==''&&r[n]!==null)return r[n];}return '';}
-      let added=0,updated=0,skipped=0,empty=0,totalRowSkipped=0;
-      let map={};claims.forEach(c=>{let k=(c.name+'|'+c.reg+'|'+c.date+'|'+normSession(c.session)+'|'+c.type+'|'+(c.subject||'')).toLowerCase();map[k]=c;});
+      let added=0,updated=0,skipped=0,blocked=0;
+      let map={};claims.forEach(c=>{let nm=(c.name||'').replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase();let dt=(c.date||'').replace(/-/g,'.').trim();let k=nm+'|'+dt+'|'+(c.type||'').toLowerCase();map[k]=c;});
       for(let ri=headerIdx+1;ri<allRows.length;ri++){
         let arr=allRows[ri];let obj={};headers.forEach((h,ci)=>{if(h)obj[h]=arr[ci]===undefined?'':arr[ci];});
         if(Object.values(obj).join('').trim()===''){skipped++;continue;}
-        let sno=toStr(G(obj,'S.No','SNo'));if(sno.toUpperCase()==='TOTAL'){totalRowSkipped++;continue;}
+        let sno=toStr(G(obj,'S.No','SNo'));if(sno.toUpperCase()==='TOTAL'){skipped++;continue;}
         let name=toStr(G(obj,'Name'));let type=toStr(G(obj,'Duty_Type','Duty'));
-        if(!name||!type){empty++;skipped++;continue;}
-        if(name.toUpperCase()==='TOTAL'){totalRowSkipped++;continue;}
+        if(!name||!type){skipped++;continue;}
+        if(name.toUpperCase()==='TOTAL'){skipped++;continue;}
         let dateRaw=G(obj,'Date');let dateStr=dateRaw?excelDateToStr(dateRaw):fmtDate(todayStr());
-        if(!dateStr){empty++;skipped++;continue;}
+        if(!dateStr){skipped++;continue;}
         let session=normSession(toStr(G(obj,'Session')));
         let subject=toStr(G(obj,'Subject_or_Board','Subject'));
         let units=parseFloat(G(obj,'Units_Count','Units'))||0;
@@ -264,35 +304,44 @@ function importExcelFile(e){
         let claimDesc=toStr(G(obj,'Claim_desc'));let exam=toStr(G(obj,'Exam'))||examList[0];
         let status=toStr(G(obj,'Status'))||'Pending';if(!['Pending','Approved','Rejected'].includes(status))status='Pending';
         let fac=getAllFaculty()[reg]||{};if(!dept)dept=fac.dept||'';if(!ac)ac=fac.ac||'';if(!ifsc)ifsc=fac.ifsc||'';if(!bank)bank=fac.bank||'';
-        let key=(name+'|'+reg+'|'+dateStr+'|'+session+'|'+type+'|'+subject).toLowerCase();
-        if(map[key]){let old=map[key];if(old.amount!==amount||old.units!==units||old.tada!==tada){old.units=units;old.rate=rate;old.tada=tada;old.amount=amount;old.status=status;old.session=session;updated++;}else{skipped++;}continue;}
+        // TRIAL BLOCK - MUTHUKRISHNAN + LAMOBODHARAN 13.12.2026 Skip!
+        let nmUp=name.toUpperCase();
+        if((nmUp.includes('MUTHUKRISHNAN')||nmUp.includes('LAMOBODHARAN')) && dateStr==='13.12.2026' && type==='Internal Hall Superintendent'){blocked++;continue;}
+        let nmNorm=name.replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase();
+        let key=nmNorm+'|'+dateStr.replace(/-/g,'.').trim()+'|'+type.toLowerCase();
+        if(blockedKeys.includes(key)){blocked++;continue;}
+        if(map[key]){let old=map[key];if(old.amount!==amount||old.units!==units){old.units=units;old.rate=rate;old.tada=tada;old.amount=amount;old.status=status;old.session=session;updated++;}else{skipped++;}continue;}
         let nc={id:Date.now()+ri*7+Math.floor(Math.random()*1000),name:name,reg:reg,dept:dept,college:college,ac:ac,ifsc:ifsc,bank:bank,exam:exam,type:type,subject:subject,units:units,rate:rate,tada:tada,amount:amount,reason:claimDesc||('Imported - '+f.name),status:status,date:dateStr,rawDate:dateStr,session:session,category:cat,designation:desig,collegeCode:code,email:email};
+        if(isBlocked(nc)){blocked++;continue;}
         claims.push(nc);map[key]=nc;added++;
       }
       save();renderAll();
       let tot=claims.reduce((s,c)=>s+c.amount,0);
-      document.getElementById('importMsg').innerText='✅ Added: '+added+' | Updated: '+updated+' | Skipped: '+skipped+' | Total: '+claims.length+' | Total: Rs.'+tot;
-      alert('✅ Import Success!\n\n🆕 Added: '+added+'\n🔄 Updated: '+updated+'\n⏭️ Skipped: '+skipped+'\nTotal: '+claims.length+'\nTotal: Rs.'+tot);
+      document.getElementById('importMsg').innerText='✅ Added: '+added+' | Updated: '+updated+' | Skipped: '+skipped+' | Trial Blocked: '+blocked+' | Total: '+claims.length+' | Rs.'+tot;
+      alert('✅ Import Success!\n\n🆕 Added: '+added+'\n🔄 Updated: '+updated+'\n⏭️ Skipped: '+skipped+'\n🚫 Trial Blocked: '+blocked+'\nTotal: '+claims.length+'\nTotal: Rs.'+tot);
     }catch(err){alert('❌ Import Error: '+err.message);}
   };
   reader.readAsArrayBuffer(f);e.target.value='';
 }
 function clearAllClaims(){if(!confirm('Ellam Claims-um delete pannalama? '+claims.length+' Claims iruku!'))return;claims=[];save();renderAll();document.getElementById('importMsg').innerText='🗑 All Claims Cleared!';alert('✅ Cleared!');}
+// NEW DUPLICATE LOGIC - Name + Date + Duty mattum!
 function removeDuplicates(){
-  let seen={};let dupCount=0,dupAmt=0;let unique=[];let dupNames=[];
+  let seen={};let dupCount=0,dupAmt=0;let unique=[];let dupList=[];
   claims.forEach(c=>{
-    let key=(c.name+'|'+c.reg+'|'+c.date+'|'+normSession(c.session)+'|'+c.type+'|'+(c.subject||'')).toLowerCase();
-    if(seen[key]){dupCount++;dupAmt+=c.amount;dupNames.push(c.name+' - '+c.date+' - Rs.'+c.amount);}
+    let nm=(c.name||'').replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase();
+    let dt=(c.date||'').replace(/-/g,'.').trim();
+    let key=nm+'|'+dt+'|'+(c.type||'').trim().toLowerCase();
+    if(seen[key]){dupCount++;dupAmt+=c.amount;dupList.push(nm+' - '+dt+' - '+c.type+' - Rs.'+c.amount);}
     else{seen[key]=true;c.session=normSession(c.session);unique.push(c);}
   });
-  if(!dupCount){document.getElementById('dupMsg').innerText='✅ Duplicate illa!';document.getElementById('dupMsg2').innerText='✅ Duplicate illa!';alert('✅ Duplicate illa!');return;}
-  if(!confirm(dupCount+' Duplicate Claims iruku! Total: Rs.'+dupAmt+'\n\n'+dupNames.slice(0,5).join('\n')+'\n\nDelete pannalama?'))return;
+  if(!dupCount){document.getElementById('dupMsg').innerText='✅ Duplicate illa!';document.getElementById('dupMsg2').innerText='✅ Duplicate illa!';alert('✅ Duplicate illa! Trial Claims-a Delete pannunga - Adhu dhaan Extra!');return;}
+  if(!confirm(dupCount+' Duplicate Claims iruku! Total: Rs.'+dupAmt+'\n\n'+dupList.slice(0,10).join('\n')+'\n\nDelete pannalama?'))return;
   claims=unique;save();renderAll();
   let msg='✅ '+dupCount+' Duplicates Deleted! Saved: Rs.'+dupAmt;
   document.getElementById('dupMsg').innerText=msg;document.getElementById('dupMsg2').innerText=msg;
   alert('✅ SUCCESS!\n\n'+dupCount+' Duplicates Deleted!\nSaved: Rs.'+dupAmt+'\nTotal Claims Now: '+claims.length);
 }
-async function loadFromSheet(){try{document.getElementById('sheetStatus').innerText='☁️ Google Sheet la irundhu Load aaguthu...';let res=await fetch(SHEET_URL);let data=await res.json();if(Array.isArray(data)&&data.length){let mapped=data.filter(r=>r.id).map(r=>({id:Number(r.id)||Date.now(),name:r.name||'',reg:String(r.reg||''),dept:r.dept||'',college:r.college||'',ac:r.ac||'',ifsc:r.ifsc||'',bank:r.bank||'',exam:r.exam||'',type:r.type||'',subject:r.subject||'',units:Number(r.units)||0,rate:Number(r.rate)||0,tada:Number(r.tada)||0,amount:Number(r.amount)||0,reason:r.reason||'',status:r.status||'Pending',date:r.date||'',rawDate:r.rawDate||'',session:r.session||''}));let map={};claims.forEach(c=>map[c.id]=c);mapped.forEach(c=>{if(map[c.id]){if(map[c.id].status!=='Pending'&&c.status==='Pending'){return;}if(c.status!=='Pending')map[c.id].status=c.status;}else{map[c.id]=c;}});claims=Object.values(map);save();renderAll();document.getElementById('sheetStatus').innerText='✅ Sheet Load Aayiduchu! Local Approved Save Aayiduchu!';document.getElementById('lastSync').innerText=' | Last Sync: '+new Date().toLocaleTimeString();}else{document.getElementById('sheetStatus').innerText='Google Sheet la Claims illa - Excel Import pannunga!';}}catch(e){document.getElementById('sheetStatus').innerText='⚠️ Sheet Load aagala - Local Claims mattum kaatuthu.';}}
+async function loadFromSheet(){try{document.getElementById('sheetStatus').innerText='☁️ Google Sheet la irundhu Load aaguthu...';let res=await fetch(SHEET_URL);let data=await res.json();if(Array.isArray(data)&&data.length){let mapped=data.filter(r=>r.id).map(r=>({id:Number(r.id)||Date.now(),name:r.name||'',reg:String(r.reg||''),dept:r.dept||'',college:r.college||'',ac:r.ac||'',ifsc:r.ifsc||'',bank:r.bank||'',exam:r.exam||'',type:r.type||'',subject:r.subject||'',units:Number(r.units)||0,rate:Number(r.rate)||0,tada:Number(r.tada)||0,amount:Number(r.amount)||0,reason:r.reason||'',status:r.status||'Pending',date:r.date||'',rawDate:r.rawDate||'',session:r.session||''}));let map={};claims.forEach(c=>map[c.id]=c);mapped.forEach(c=>{if(isBlocked(c))return;if(map[c.id]){if(map[c.id].status!=='Pending'&&c.status==='Pending'){return;}if(c.status!=='Pending')map[c.id].status=c.status;}else{map[c.id]=c;}});claims=Object.values(map).filter(c=>!isBlocked(c));save();renderAll();document.getElementById('sheetStatus').innerText='✅ Sheet Load Aayiduchu! Trial Claims Block Aayiduchu!';document.getElementById('lastSync').innerText=' | Last Sync: '+new Date().toLocaleTimeString();}else{document.getElementById('sheetStatus').innerText='Google Sheet la Claims illa - Excel Import pannunga!';}}catch(e){document.getElementById('sheetStatus').innerText='⚠️ Sheet Load aagala - Local Claims mattum kaatuthu.';}}
 loadFromSheet();
 function refreshClaimTypes(){let sel=document.getElementById('claimType');let cur=sel.value;sel.innerHTML='';getRatesList().forEach(r=>{let o=document.createElement('option');o.text=r.Duty+' - Rs.'+r.Standard_Rate+' / '+r.Unit_Basis;o.value=r.Duty;sel.appendChild(o);});if(cur)sel.value=cur;calcAmount();refreshDuties();document.getElementById('topRates').innerText=getRatesList().length;}
 function getClaimFaculty(){let raw=document.getElementById('name').value.trim();let pre=document.getElementById('prefix').value+' ';let n;if(raw.match(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/)){n=raw;}else{n=pre+raw;}return {name:n,reg:document.getElementById('reg').value.trim(),dept:document.getElementById('dept').value.trim(),ac:document.getElementById('acno').value,ifsc:document.getElementById('ifsc').value,bank:document.getElementById('bank').value,college:document.getElementById('college').value||'PMCE, HOSUR',cat:document.getElementById('cat').value||'',code:document.getElementById('code').value||''};}
@@ -303,7 +352,7 @@ function filterDuty(d){curFilter=d;renderAll();document.getElementById('statusBa
 function calcAmount(){let t=document.getElementById('claimType').value;let r=getRates()[t]||0;document.getElementById('rate').value='Rate: Rs.'+r;let u=parseFloat(document.getElementById('units').value||0);let ta=parseFloat(document.getElementById('tada').value||0);document.getElementById('amount').value=u*r+ta;}
 function login(){let u=document.getElementById('adminUser').value.trim();let p=document.getElementById('adminPass').value;if(u!==ADMIN_USER||p!==ADMIN_PASS){document.getElementById('loginMsg').innerText='❌ Username / Password thappu!';return;}user={name:'Admin',reg:'admin',dept:'COE Office'};document.getElementById('loginBox').style.display='none';document.getElementById('mainBox').style.display='block';document.getElementById('welcome').innerText='Welcome Admin - COE Office';refreshClaimTypes();refreshExams();loadFromSheet();renderAll();}
 function logout(){location.reload();}
-async function submitClaim(){let f=getClaimFaculty();if(!f.name||f.name.trim()==='Dr.'||!f.reg){alert('Faculty Name + Mobile podu!');return;}let t=document.getElementById('claimType').value,u=parseFloat(document.getElementById('units').value||0),ta=parseFloat(document.getElementById('tada').value||0);if(!u||u<=0){alert('Units Count podu!');return;}let dVal=document.getElementById('claimDate').value||todayStr();let sess=document.getElementById('claimSession').value;if(!dVal){alert('Date select pannu!');return;}let rate=getRates()[t],total=u*rate+ta;let newClaim={id:Date.now(),name:f.name,reg:f.reg,dept:f.dept,college:f.college,ac:f.ac,ifsc:f.ifsc,bank:f.bank,exam:document.getElementById('examName').value,type:t,subject:document.getElementById('subject').value,units:u,rate:rate,tada:ta,amount:total,reason:document.getElementById('reason').value,status:'Pending',date:fmtDate(dVal),rawDate:dVal,session:sess};claims.push(newClaim);save();try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(newClaim)});}catch(e){}alert('✅ Claim PERMANENT Save Aayiduchu! '+f.name+' - '+fmtDate(dVal)+' - '+sess+' - Rs.'+total);renderAll();document.getElementById('units').value='';document.getElementById('tada').value=0;document.getElementById('subject').value='';document.getElementById('reason').value='';calcAmount();}
+async function submitClaim(){let f=getClaimFaculty();if(!f.name||f.name.trim()==='Dr.'||!f.reg){alert('Faculty Name + Mobile podu!');return;}let t=document.getElementById('claimType').value,u=parseFloat(document.getElementById('units').value||0),ta=parseFloat(document.getElementById('tada').value||0);if(!u||u<=0){alert('Units Count podu!');return;}let dVal=document.getElementById('claimDate').value||todayStr();let sess=document.getElementById('claimSession').value;if(!dVal){alert('Date select pannu!');return;}let rate=getRates()[t],total=u*rate+ta;let newClaim={id:Date.now(),name:f.name,reg:f.reg,dept:f.dept,college:f.college,ac:f.ac,ifsc:f.ifsc,bank:f.bank,exam:document.getElementById('examName').value,type:t,subject:document.getElementById('subject').value,units:u,rate:rate,tada:ta,amount:total,reason:document.getElementById('reason').value,status:'Pending',date:fmtDate(dVal),rawDate:dVal,session:sess};if(isBlocked(newClaim)){alert('🚫 Idhu Trial Claim - Blocked!');return;}claims.push(newClaim);save();try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(newClaim)});}catch(e){}alert('✅ Claim PERMANENT Save Aayiduchu! '+f.name+' - '+fmtDate(dVal)+' - '+sess+' - Rs.'+total);renderAll();document.getElementById('units').value='';document.getElementById('tada').value=0;document.getElementById('subject').value='';document.getElementById('reason').value='';calcAmount();}
 function isExt(c){let cat=getRateCat(c.type);if(cat==='External')return true;if(EXT_TYPES.includes(c.type))return true;return false;}
 function makeAbs(list){let a={};list.forEach(c=>{if(!a[c.type])a[c.type]={u:0,amt:0};a[c.type].u+=c.units;a[c.type].amt+=c.amount;});let rows=Object.keys(a).map(k=>`<tr><td>${k}</td><td>${a[k].u}</td><td>Rs.${a[k].amt}</td></tr>`).join('');let tu=Object.values(a).reduce((s,x)=>s+x.u,0),ta=Object.values(a).reduce((s,x)=>s+x.amt,0);return `<table><tr><th>Duty Category</th><th>Total Units</th><th>Total Amount</th></tr>${rows||'<tr><td colspan=3>No data</td></tr>'}<tr><td><b>TOTAL PART A</b></td><td><b>${tu}</b></td><td><b>Rs.${ta}</b></td></tr></table>`;}
 function makeMatrix(list,typeList){let fac={};list.filter(c=>c.status==='Approved').forEach(c=>{if(!fac[c.reg]){let d=getAllFaculty()[c.reg]||{};let parts=(c.bank||'').split(' - ');fac[c.reg]={name:c.name.replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,''),desig:d.desig||'-',dept:c.dept,code:d.code||'-',college:c.college||'',reg:c.reg,ac:c.ac||'',ifsc:c.ifsc||'',bank:parts[0]||'',branch:d.branch||parts.slice(1).join(' - ')||'-',cat:typeList===INT_TYPES?'Internal':'External',duties:{},total:0};}fac[c.reg].duties[c.type]=(fac[c.reg].duties[c.type]||0)+c.amount;fac[c.reg].total+=c.amount;});let arr=Object.values(fac);let head=typeList.map(t=>`<th>${t.replace(' - Internal','').replace(' - External','')}</th>`).join('');let rows=arr.map((x,i)=>{let cells=typeList.map(t=>`<td>Rs.${x.duties[t]||0}</td>`).join('');return `<tr><td>${i+1}</td><td>${x.cat}</td><td>${x.name}</td><td>${x.desig}</td><td>${x.dept}</td><td>${x.code}</td><td>${x.college}</td><td>${x.reg}</td><td>${x.ac}</td><td>${x.ifsc}</td><td>${x.bank}</td><td>${x.branch}</td>${cells}<td><b>Rs.${x.total}</b></td></tr>`;}).join('');let tot=arr.reduce((s,x)=>s+x.total,0);return `<div style="overflow-x:auto"><table><tr><th>S.No</th><th>Category</th><th>Name</th><th>Designation</th><th>Dept</th><th>College Code</th><th>College</th><th>Mobile</th><th>Account</th><th>IFSC</th><th>Bank</th><th>Branch</th>${head}<th>Total Amount</th></tr>${rows||'<tr><td colspan=30>Approved claims illa - Import panna Claims Pending la irukum, Approve pannunga!</td></tr>'}<tr><td colspan=12><b>GRAND TOTAL</b></td>${typeList.map(t=>`<td><b>Rs.${arr.reduce((s,x)=>s+(x.duties[t]||0),0)}</b></td>`).join('')}<td><b>Rs.${tot}</b></td></tr></table></div>`;}
@@ -317,7 +366,7 @@ async function setStatus(id,s){let c=claims.find(x=>x.id===id);if(!c)return;c.st
 function approveAllPending(){let pend=claims.filter(c=>c.status==='Pending');if(!pend.length){alert('Pending illa - Ellam Approved!');return;}let tot=pend.reduce((s,c)=>s+c.amount,0);if(!confirm(pend.length+' Pending Claims-a Approve pannalama?\n\nTotal Amount: Rs.'+tot))return;pend.forEach(c=>c.status='Approved');save();renderAll();let m=document.getElementById('bulkMsg');if(m)m.innerText='✅ '+pend.length+' Claims Approved! Total: Rs.'+tot;alert('✅ SUCCESS! '+pend.length+' Claims Approved! Total: Rs.'+tot);}
 function approveFiltered(){let list=claims.filter(c=>c.status==='Pending');if(curFilter)list=list.filter(c=>c.type===curFilter);if(!list.length){alert('Indha Filter la Pending illa!');return;}if(!confirm(list.length+' Claims Approve pannalama? '+(curFilter||'All')))return;list.forEach(c=>c.status='Approved');save();renderAll();alert('✅ '+list.length+' Claims Approved!');}
 function rejectAllPending(){let pend=claims.filter(c=>c.status==='Pending');if(!pend.length){alert('Pending illa!');return;}if(!confirm(pend.length+' Pending Claims-a Reject pannalama?'))return;pend.forEach(c=>c.status='Rejected');save();renderAll();alert('❌ '+pend.length+' Claims Rejected!');}
-function delClaim(id){if(confirm('Delete pannalama?')){claims=claims.filter(x=>x.id!==id);save();renderAll();}}
+function delClaim(id){if(confirm('Delete pannalama?')){let c=claims.find(x=>x.id===id);if(c){blockedIds.push(String(c.id));let nm=(c.name||'').replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase();let dt=(c.date||'').replace(/-/g,'.').trim();blockedKeys.push(nm+'|'+dt+'|'+(c.type||'').toLowerCase());}claims=claims.filter(x=>x.id!==id);save();renderAll();}}
 function searchStatus(){let r=document.getElementById('searchReg').value.trim();let f=claims.filter(c=>c.reg===r);document.getElementById('searchResult').innerHTML=f.length?f.map(c=>`<p>${c.date||''} ${c.session||''} - ${c.type} - Rs.${c.amount} - <b>${c.status}</b></p>`).join(''):'<p>Idhuvaraikkum claim illa.</p>';}
 function exportCSV(){let csv='Date,Session,Name,Mobile,Dept,College,Account,IFSC,Bank,Exam,Duty,Subject,Units,Rate,TADA,Amount,Status,Category\n'+claims.map(c=>`"${c.date||''}","${c.session||''}","${c.name}","${c.reg}","${c.dept}","${c.college||''}","${c.ac||''}","${c.ifsc||''}","${c.bank||''}","${c.exam}","${c.type}","${c.subject}",${c.units},${c.rate},${c.tada},${c.amount},${c.status},${isExt(c)?'External':'Internal'}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='PMCE_Claims_NEFT.csv';a.click();}
 function exportSingleClaim(id){let c=claims.find(x=>x.id===id);if(!c)return;let wb=XLSX.utils.book_new();let data=[["PMCE - EXAM CLAIM - SEPARATE FILE"],[""],["Date",c.date],["Session",c.session],["Name",c.name],["Mobile",c.reg],["Dept",c.dept],["College",c.college],["Account",c.ac],["IFSC",c.ifsc],["Bank",c.bank],["Exam",c.exam],["Duty",c.type],["Subject",c.subject],["Units",c.units],["Rate",c.rate],["TA/DA",c.tada],["Amount",c.amount],["Status",c.status],["Remarks",c.reason||""]];let ws=XLSX.utils.aoa_to_sheet(data);XLSX.utils.book_append_sheet(wb,ws,"Claim");let fname=c.name.replace(/[^A-Za-z0-9]/g,'_')+"_"+(c.date||'').replace(/[^A-Za-z0-9]/g,'_')+"_"+c.type.replace(/[^A-Za-z0-9]/g,'_')+".xlsx";XLSX.writeFile(wb,fname);alert("✅ Thani Claim Excel Download Aayiduchu: "+fname);}
@@ -342,18 +391,23 @@ function exportConsolidatedPDF(cat){
   let tu=Object.values(d.abs).reduce((s,x)=>s+x.u,0),ta=Object.values(d.abs).reduce((s,x)=>s+x.amt,0);
   absRows.push(['TOTAL PART A',tu,'Rs.'+ta]);
   doc.autoTable({startY:y,head:[['Duty Category','Total Units','Total Amount']],body:absRows,styles:{fontSize:8},headStyles:{fillColor:[11,61,145]}});
+  // PART B SPLIT - B-1 Details + B-2 Matrix - Nerukkama Varaadhu!
   let y2=doc.lastAutoTable.finalY+8;
-  doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('PART B: Faculty-wise NEFT Payout Matrix (Approved Only)',14,y2);y2+=4;
-  let headB=['S.No','Name','Dept','College','Mobile','Account','IFSC','Bank',...d.typeList.map(t=>t.replace(' - Internal','').replace(' - External','').replace('Internal Hall Superintendent','Int Hall').replace('External Hall Superintendent','Ext Hall').replace('Reserve Hall Superintendent','Reserve').replace('Question Paper Setting','QP Set').replace('Question Paper Scrutiny','QP Scrut').replace('Practical','Prac').replace('Valuation','Val')),'Total'];
-  let bodyB=d.facArr.map((x,i)=>[i+1,x.name,x.dept,x.college,x.reg,x.ac,x.ifsc,x.bank,...d.typeList.map(t=>x.duties[t]||0),x.total]);
-  bodyB.push(['','GRAND TOTAL','','','','','','',...d.typeList.map(t=>d.facArr.reduce((s,x)=>s+(x.duties[t]||0),0)),d.facArr.reduce((s,x)=>s+x.total,0)]);
-  doc.autoTable({startY:y2,head:[headB],body:bodyB,styles:{fontSize:6},headStyles:{fillColor:[22,163,74]}});
+  doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('PART B-1: Faculty Details - NEFT Payout',14,y2);y2+=4;
+  doc.autoTable({startY:y2,head:[['S.No','Name','Dept','College Code','Mobile','Account','IFSC','Bank','Branch']],body:d.facArr.map((x,i)=>[i+1,x.name,x.dept,x.code,x.reg,x.ac,x.ifsc,x.bank,x.branch]),styles:{fontSize:7},headStyles:{fillColor:[22,163,74]}});
+  let y2b=doc.lastAutoTable.finalY+8;
+  doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('PART B-2: Faculty-wise Duty Amount Matrix (Approved Only)',14,y2b);y2b+=4;
+  let shortMap={'Internal Hall Superintendent':'Int Hall','External Hall Superintendent':'Ext Hall','Reserve Hall Superintendent':'Reserve','Question Paper Setting - Internal':'QP Set Int','Question Paper Setting - External':'QP Set Ext','Question Paper Scrutiny - Internal':'QP Scrut Int','Question Paper Scrutiny - External':'QP Scrut Ext','Practical Internal Examiner':'Prac Int','Practical External Examiner':'Prac Ext','Valuation Internal Examiner':'Val Int','Valuation External Examiner':'Val Ext','Chief Superintendent':'Chief','Squad Duty':'Squad','Tabulator':'Tabulator','Data Entry':'Data Entry'};
+  let headB=['S.No','Name','Mobile',...d.typeList.map(t=>shortMap[t]||t),'Total'];
+  let bodyB=d.facArr.map((x,i)=>[i+1,x.name,x.reg,...d.typeList.map(t=>x.duties[t]||0),x.total]);
+  bodyB.push(['','GRAND TOTAL','',...d.typeList.map(t=>d.facArr.reduce((s,x)=>s+(x.duties[t]||0),0)),d.facArr.reduce((s,x)=>s+x.total,0)]);
+  doc.autoTable({startY:y2b,head:[headB],body:bodyB,styles:{fontSize:7},headStyles:{fillColor:[11,61,145]}});
   let y3=doc.lastAutoTable.finalY+8;
   doc.setFontSize(10);doc.setFont('helvetica','bold');doc.text('PART C: All Claims - '+cat,14,y3);y3+=4;
   doc.autoTable({startY:y3,head:[['S.No','Date','Session','Name','Mobile','Duty','Subject','Units','Rate','TA/DA','Amount','Status']],body:d.list.map((c,i)=>[i+1,c.date||'',c.session||'',c.name,c.reg,c.type,c.subject||'',c.units,c.rate,c.tada,c.amount,c.status]),styles:{fontSize:7},headStyles:{fillColor:[11,61,145]}});
   pdfFooter(doc,orient);
   doc.save('PMCE_Consolidated_'+cat+'_'+orient+'.pdf');
-  alert('✅ Consolidated '+cat+' PDF Download Aayiduchu! Orientation: '+orient.toUpperCase()+' | PART A + PART B + PART C');
+  alert('✅ Consolidated '+cat+' PDF Download Aayiduchu! Orientation: '+orient.toUpperCase()+' | PART A + PART B-1 + PART B-2 + PART C');
 }
 function renderFaculty(){let all=getAllFaculty();let q=(document.getElementById('facSearch').value||'').toLowerCase();let keys=Object.keys(all).filter(m=>{let d=all[m];return (d.name+' '+m+' '+(d.dept||'')+' '+(d.college||'')).toLowerCase().includes(q);});document.getElementById('facCount').innerText='Total: '+Object.keys(all).length+' Faculty';let rows=keys.map((m,i)=>{let d=all[m];let nm=(d.name||'').replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'');let desig=d.desig||'-';let parts=(d.bank||'').split(' - ');let bank=parts[0]||'';let branch=d.branch||parts.slice(1).join(' - ')||'-';let cat=d.cat||((d.college||'').includes('PERUMAL MANIMEKALAI')?'Internal':'External');let code=d.code||((d.college||'').includes('PERUMAL MANIMEKALAI')?'PMCE':'-');return `<tr><td>${i+1}</td><td>${cat}</td><td>${nm}</td><td>${desig}</td><td>${d.dept||''}</td><td>${code}</td><td>${d.college||''}</td><td>${m}</td><td>${d.ac||''}</td><td>${d.ifsc||''}</td><td>${bank}</td><td>${branch}</td><td><button onclick="editFaculty('${m}')" style="background:#f59e0b;padding:5px 8px">Edit</button> <button onclick="delFaculty('${m}')" style="background:#dc2626;padding:5px 8px">Delete</button></td></tr>`;}).join('');document.getElementById('facultyTable').innerHTML=`<table><tr><th>S.No</th><th>Category</th><th>Name</th><th>Designation</th><th>Dept</th><th>College Code</th><th>College</th><th>Mobile</th><th>Account</th><th>IFSC</th><th>Bank</th><th>Branch</th><th>Action</th></tr>${rows||'<tr><td colspan=13>No faculty found</td></tr>'}</table>`;}
 function editFaculty(m){let d=getAllFaculty()[m];if(!d)return;editMob=m;let nm=(d.name||'');let mm=nm.match(/^(Dr\.|Mrs\.|Mr\.|Miss\.|Ms\.|Prof\.)\s*/);let pre='Dr.',rest=nm;if(mm){pre=mm[0].trim();rest=nm.replace(mm[0],'');}document.getElementById('fPrefix').value=pre;document.getElementById('fName').value=rest;document.getElementById('fMob').value=m;document.getElementById('fDept').value=d.dept||'';document.getElementById('fCode').value=d.code||'';document.getElementById('fCollege').value=d.college||'';document.getElementById('fAc').value=d.ac||'';document.getElementById('fIfsc').value=d.ifsc||'';let parts=(d.bank||'').split(' - ');document.getElementById('fBank').value=parts[0]||'';document.getElementById('fBranch').value=d.branch||parts.slice(1).join(' - ')||'';document.getElementById('fCat').value=d.cat||'Internal';document.getElementById('fDesig').value=d.desig||'AP';document.getElementById('facFormTitle').innerText='✏️ Edit Faculty - '+d.name;document.getElementById('editFacBox').style.display='block';document.getElementById('editFacTitle').innerText=d.name+' - '+m;document.getElementById('facSaveBtn').innerText='💾 Update Faculty';document.getElementById('facSaveBtn').style.background='#f59e0b';document.getElementById('facCancelBtn').style.display='block';document.getElementById('facMsg').innerText='✏️ Edit Mode: '+d.name;document.getElementById('facFormTitle').scrollIntoView({behavior:'smooth'});}
