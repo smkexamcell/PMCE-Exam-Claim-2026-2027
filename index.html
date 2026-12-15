@@ -93,7 +93,68 @@ async function submitDutyTable(){let f=getClaimFaculty();if(!f.name||f.name.trim
 function importExcelFile(e){if(!requireAdmin()){e.target.value='';return;}let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=function(ev){try{let data=new Uint8Array(ev.target.result);let wb=XLSX.read(data,{type:'array',cellDates:true});let ws=wb.Sheets[wb.SheetNames[0]];let allRows=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});let headerIdx=-1;for(let i=0;i<Math.min(10,allRows.length);i++){let s=allRows[i].join(' ').toLowerCase();if(s.indexOf('duty_type')!==-1&&s.indexOf('name')!==-1){headerIdx=i;break;}}if(headerIdx===-1)return alert('Header kedaikkala!');let headers=allRows[headerIdx].map(function(h){return String(h||'').trim();});function G(r){for(let k=1;k<arguments.length;k++){let n=arguments[k];if(r[n]!==undefined&&r[n]!==''&&r[n]!==null)return r[n];}return '';}let added=0,updated=0,skipped=0,blocked=0;let map={};claims.forEach(function(c){let nm=(c.name||'').replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase();map[nm+'|'+(c.date||'').replace(/-/g,'.').trim()+'|'+(c.type||'').toLowerCase()]=c;});for(let ri=headerIdx+1;ri<allRows.length;ri++){let arr=allRows[ri];let obj={};headers.forEach(function(h,ci){if(h)obj[h]=arr[ci]===undefined?'':arr[ci];});if(Object.values(obj).join('').trim()===''){skipped++;continue;}let name=toStr(G(obj,'Name'));let type=toStr(G(obj,'Duty_Type','Duty'));if(!name||!type){skipped++;continue;}if(name.toUpperCase()==='TOTAL'){skipped++;continue;}let dateStr=G(obj,'Date')?excelDateToStr(G(obj,'Date')):fmtDate(todayStr());let session=normSession(toStr(G(obj,'Session')));let subject=toStr(G(obj,'Subject_or_Board','Subject'));let units=parseFloat(G(obj,'Units_Count','Units'))||0;let tada=parseFloat(G(obj,'TA_DA'))||0;let rate=parseFloat(G(obj,'Rate'))||0;let amount=parseFloat(G(obj,'Total_Amount','Amount'))||0;if(!rate){let rr=getRatesList().find(function(x){return x.Duty===type;});if(rr)rate=rr.Standard_Rate;}if(!amount)amount=units*rate+tada;if(!units&&amount&&rate)units=Math.round(amount/rate)||1;let cat=toStr(G(obj,'Category'));let dept=toStr(G(obj,'Dept'));let code=toStr(G(obj,'College_Code'));let college=toStr(G(obj,'College'))||'Er. PERUMAL MANIMEKALAI COLLEGE OF ENGINEERING, HOSUR';let reg=toStr(G(obj,'Mobile_no','Mobile'));let ac=toStr(G(obj,'Ac_no'));let ifsc=toStr(G(obj,'IFSC_code'));let bank=toStr(G(obj,'Bank'));let exam=toStr(G(obj,'Exam'))||examList[0];let status=toStr(G(obj,'Status'))||'Pending';if(['Pending','Approved','Rejected'].indexOf(status)===-1)status='Pending';let fac=getAllFaculty()[reg]||{};if(!dept)dept=fac.dept||'';if(!ac)ac=fac.ac||'';if(!ifsc)ifsc=fac.ifsc||'';if(!bank)bank=fac.bank||'';let nmUp=name.toUpperCase();if((nmUp.indexOf('MUTHUKRISHNAN')!==-1||nmUp.indexOf('LAMOBODHARAN')!==-1)&&dateStr==='13.12.2026'&&type==='Internal Hall Superintendent'){blocked++;continue;}if(nmUp.indexOf('TEST')!==-1){blocked++;continue;}let key=name.replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase()+'|'+dateStr.replace(/-/g,'.').trim()+'|'+type.toLowerCase();if(blockedKeys.indexOf(key)!==-1){blocked++;continue;}if(map[key]){let old=map[key];if(old.amount!==amount||old.units!==units){old.units=units;old.rate=rate;old.tada=tada;old.amount=amount;old.status=status;old.session=session;updated++;}else skipped++;continue;}let nc={id:Date.now()+ri*7+Math.floor(Math.random()*1000),name:name,reg:reg,dept:dept,college:college,ac:ac,ifsc:ifsc,bank:bank,exam:exam,type:type,subject:subject,units:units,rate:rate,tada:tada,amount:amount,reason:toStr(G(obj,'Claim_desc'))||('Imported - '+f.name),status:status,date:dateStr,rawDate:dateStr,session:session,category:cat,designation:toStr(G(obj,'Designation')),collegeCode:code};if(isBlocked(nc)){blocked++;continue;}claims.push(nc);map[key]=nc;added++;}save();renderAll();document.getElementById('importMsg').innerText='Added: '+added+' | Updated: '+updated+' | Total: '+claims.length;alert('Import Success! Added: '+added+' Total: '+claims.length);}catch(err){alert('Import Error: '+err.message);}};reader.readAsArrayBuffer(f);e.target.value='';}
 function clearAllClaims(){if(!requireAdmin())return;if(!confirm('Ellam delete pannalama? '+claims.length))return;claims=[];save();renderAll();alert('Cleared!');}
 function removeDuplicates(){if(!requireAdmin())return;let seen={};let dup=0,amt=0;let uniq=[];claims.forEach(function(c){let k=(c.name||'').replace(/^(Dr\.|Mr\.|Mrs\.|Miss\.|Ms\.|Prof\.)\s*/,'').trim().toUpperCase()+'|'+(c.date||'').replace(/-/g,'.').trim()+'|'+(c.type||'').trim().toLowerCase();if(seen[k]){dup++;amt+=c.amount;}else{seen[k]=true;c.session=normSession(c.session);uniq.push(c);}});if(!dup)return alert('Duplicate illa!');if(!confirm(dup+' Duplicates - Rs.'+amt+' - Delete pannalama?'))return;claims=uniq;save();renderAll();alert(dup+' Deleted!');}
-async function loadFromSheet(){try{document.getElementById('sheetStatus').innerText='Sheet la irundhu Load...';let res=await fetch(SHEET_URL);let data=await res.json();if(Array.isArray(data)&&data.length){let mapped=data.filter(function(r){return r.id;}).map(function(r){return {id:Number(r.id)||Date.now(),name:r.name||'',reg:String(r.reg||''),dept:r.dept||'',college:r.college||'',ac:r.ac||'',ifsc:r.ifsc||'',bank:r.bank||'',exam:r.exam||'',type:r.type||'',subject:r.subject||'',units:Number(r.units)||0,rate:Number(r.rate)||0,tada:Number(r.tada)||0,amount:Number(r.amount)||0,reason:r.reason||'',status:r.status||'Pending',date:r.date||'',rawDate:r.rawDate||'',session:r.session||''};});let map={};claims.forEach(function(c){map[c.id]=c;});mapped.forEach(function(c){if(isBlocked(c))return;if(map[c.id]){if(map[c.id].status!=='Pending'&&c.status==='Pending')return;if(c.status!=='Pending')map[c.id].status=c.status;}else map[c.id]=c;});claims=Object.values(map).filter(function(c){return !isBlocked(c);});save();renderAll();document.getElementById('sheetStatus').innerText='Sheet Load Aayiduchu!';}else{document.getElementById('sheetStatus').innerText='Sheet la Claims illa - Import pannunga!';}}catch(e){document.getElementById('sheetStatus').innerText='Sheet Load aagala - Local mattum.';}}
+let sheetRetryCount = 0;
+async function loadFromSheet(manual){
+  let statusEl = document.getElementById('sheetStatus');
+  let tries = manual ? 1 : 3;
+  for(let attempt = 1; attempt <= tries; attempt++){
+    try{
+      if(statusEl) statusEl.innerText = '☁️ Sheet la irundhu Load... (Try '+attempt+' / '+tries+') - Konjam Wait pannunga...';
+      let url = SHEET_URL + '?t=' + Date.now() + '&r=' + Math.random();
+      let controller = new AbortController();
+      let timeout = setTimeout(function(){ controller.abort(); }, 15000);
+      let res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+      clearTimeout(timeout);
+      if(!res.ok) throw new Error('Sheet HTTP Error: ' + res.status);
+      let data = await res.json();
+      if(!Array.isArray(data)) throw new Error('Sheet Data Array illa!');
+      if(data.length === 0){
+        if(statusEl) statusEl.innerText = '⚠️ Sheet la Claims illa (0) - Sheet Empty-a iruku! Import pannunga!';
+        return;
+      }
+      let mapped = data.filter(function(r){ return r.id; }).map(function(r){
+        return {id:Number(r.id)||Date.now(),name:r.name||'',reg:String(r.reg||''),dept:r.dept||'',college:r.college||'',ac:r.ac||'',ifsc:r.ifsc||'',bank:r.bank||'',exam:r.exam||'',type:r.type||'',subject:r.subject||'',units:Number(r.units)||0,rate:Number(r.rate)||0,tada:Number(r.tada)||0,amount:Number(r.amount)||0,reason:r.reason||'',status:r.status||'Pending',date:r.date||'',rawDate:r.rawDate||'',session:r.session||''};
+      });
+      let map = {};
+      claims.forEach(function(c){ map[c.id] = c; });
+      let newCount = 0;
+      mapped.forEach(function(c){
+        if(isBlocked(c)) return;
+        if(map[c.id]){
+          if(map[c.id].status !== 'Pending' && c.status === 'Pending') return;
+          if(c.status !== 'Pending') map[c.id].status = c.status;
+        } else { map[c.id] = c; newCount++; }
+      });
+      claims = Object.values(map).filter(function(c){ return !isBlocked(c); });
+      save(); renderAll();
+      if(statusEl) statusEl.innerText = '✅ Sheet Load Aayiduchu! Total: ' + claims.length + ' Claims | Pudhu: ' + newCount;
+      document.getElementById('topForm').innerText = claims.length;
+      return;
+    }catch(e){
+      console.log('Sheet Load Try '+attempt+' Failed:', e.message);
+      if(attempt < tries){
+        if(statusEl) statusEl.innerText = '⏳ Sheet Slow-a iruku... Retry ' + (attempt+1) + ' / ' + tries + ' - 2 Sec Wait... (' + e.message + ')';
+        await new Promise(function(r){ setTimeout(r, 2000); });
+      } else {
+        if(statusEl) statusEl.innerHTML = '⚠️ Sheet Load aagala - Local mattum! (Local: ' + claims.length + ' Claims)<br><small>Kaaranam: ' + e.message + '</small><br><button onclick="loadFromSheet(true)" style="padding:6px 10px;background:#dc2626;margin-top:4px">🔄 Marupadi Try Pannu</button> <button onclick="testSheet()" style="padding:6px 10px;background:#16a34a">🧪 Sheet Test Pannu</button>';
+        if(currentRole){ setTimeout(function(){ if(claims.length < 10) loadFromSheet(false); }, 10000); }
+      }
+    }
+  }
+}
+async function testSheet(){
+  let el = document.getElementById('sheetStatus');
+  el.innerText = '🧪 Sheet Test pannuren...';
+  try{
+    let res = await fetch(SHEET_URL + '?test=1&t=' + Date.now());
+    let txt = await res.text();
+    el.innerHTML = '🧪 Sheet Response Length: ' + txt.length + ' - Sheet Work Aaguthu!';
+    alert('Sheet Work Aaguthu! Response Length: ' + txt.length);
+  }catch(e){
+    el.innerText = '❌ Sheet Test Failed: ' + e.message + ' - Apps Script Deploy Check pannunga!';
+    alert('❌ Sheet Test Failed: ' + e.message);
+  }
+}
 loadFromSheet();
 function refreshClaimTypes(){let sel=document.getElementById('claimType');let cur=sel.value;sel.innerHTML='';getRatesList().forEach(function(r){let o=document.createElement('option');o.text=r.Duty+' - Rs.'+r.Standard_Rate+' / '+r.Unit_Basis;o.value=r.Duty;sel.appendChild(o);});if(cur)sel.value=cur;calcAmount();refreshDuties();document.getElementById('topRates').innerText=getRatesList().length;}
 function showTab(t){if(!requireAdmin())return;['tabInt','tabExt','tabAll','tabFac','tabRates','tabCollege'].forEach(function(id){document.getElementById(id).style.display='none';});let map={int:'tabInt',ext:'tabExt',all:'tabAll',fac:'tabFac',rates:'tabRates',college:'tabCollege'};document.getElementById(map[t]).style.display='block';document.getElementById('btnInt').className=t==='int'?'active':'';document.getElementById('btnExt').className=t==='ext'?'active':'';document.getElementById('btnRates').className=t==='rates'?'active':'';document.getElementById('btnCol').className=t==='college'?'active':'';if(t==='fac')renderFaculty();if(t==='rates')renderRates();if(t==='college')renderCollegeWise();}
